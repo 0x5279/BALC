@@ -28,7 +28,7 @@ printi:
 
 printui:
     mov r8, rax ;save rax in r8, for unsigned integers
-    xor rcx, rcx;turn rcx to 0.
+    xor r9, r9;turn rcx to 0.
 
 loop_enter:
 
@@ -44,7 +44,7 @@ loop_enter:
     add rdx, '0'
     push rdx    ;push it as a qword
 
-    inc rcx     ;increment the stack pointer
+    inc r9     ;increment the stack pointer
 
     cmp r8, 0
     jnz loop_enter   ;if there's still more number left, go to the next loop segment
@@ -57,10 +57,10 @@ print_enter:
     mov rdx, 1
     syscall
 
-    dec rcx     ; decrement the loop counter
+    dec r9     ; decrement the loop counter
     add rsp, 8
 
-    cmp rcx, 0  ;if there's still more number left, keep printing
+    cmp r9, 0  ;if there's still more number left, keep printing
     jnz print_enter
 
     push qword 0xa ;newline
